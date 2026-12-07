@@ -1,0 +1,138 @@
+{
+ "patient": "LIDC-IDRI-0271",
+ "deformation": "spine curvature (6 numbers, fitted to image similarity) and breathing (3 numbers, fitted to the film outlines)",
+ "pose_found": [
+  -0.028573301958988787,
+  -0.007404040594779868,
+  -0.057059890631473154,
+  -0.023565258332885627,
+  0.009676809351882453,
+  -0.018637802974039462
+ ],
+ "breathing": {
+  "descent_mm": -3.4048945385210567,
+  "ap_ratio": -0.02482649817194878,
+  "lateral_ratio": -0.022346604357536312
+ },
+ "breathing_frontal_only": [
+  -20.0,
+  -0.013787595407962212,
+  -0.09891714830875062
+ ],
+ "breathing_side_only": [
+  21.967137764221555,
+  0.007449466043374337,
+  0.08980166618760807
+ ],
+ "breathing_fit_seconds": 51.40555810928345,
+ "families": {
+  "clavicles": {
+   "n_outlines": 2,
+   "distance_mm_before": 5.273593584069181,
+   "distance_mm_spine": 5.341901518288779,
+   "distance_mm_after": 5.183390710499882,
+   "distance_mm_heldout": 5.624054571165744,
+   "dice_before": 0.7066116578939301,
+   "dice_after": 0.7006786533809575
+  },
+  "heart": {
+   "n_outlines": 2,
+   "distance_mm_before": 9.51275757106421,
+   "distance_mm_spine": 9.852997970030689,
+   "distance_mm_after": 9.333372483424126,
+   "distance_mm_heldout": 19.001286036029303,
+   "dice_before": 0.8107771037624039,
+   "dice_after": 0.8128011774290238
+  },
+  "humeri": {
+   "n_outlines": 2,
+   "distance_mm_before": 6.112168244181117,
+   "distance_mm_spine": 8.406111208182487,
+   "distance_mm_after": 8.894312364086481,
+   "distance_mm_heldout": 8.816255244188593,
+   "dice_before": 0.7501917100713442,
+   "dice_after": 0.6605631439765072
+  },
+  "kidneys": {
+   "n_outlines": 2,
+   "distance_mm_before": 14.748180520051324,
+   "distance_mm_spine": 15.07190383357868,
+   "distance_mm_after": 15.579321132804502,
+   "distance_mm_heldout": 18.145337757682153,
+   "dice_before": 0.42765009255592495,
+   "dice_after": 0.371007955160131
+  },
+  "liver": {
+   "n_outlines": 2,
+   "distance_mm_before": 15.9262933084039,
+   "distance_mm_spine": 15.558768328122582,
+   "distance_mm_after": 15.356232892080758,
+   "distance_mm_heldout": 22.79436658560781,
+   "dice_before": 0.7705003162369244,
+   "dice_after": 0.7737295582240277
+  },
+  "lungs": {
+   "n_outlines": 2,
+   "distance_mm_before": 8.086216644342473,
+   "distance_mm_spine": 8.613440207004588,
+   "distance_mm_after": 8.693217867155822,
+   "distance_mm_heldout": 14.564849991686044,
+   "dice_before": 0.8920274995493989,
+   "dice_after": 0.8840187247097844
+  },
+  "other vertebrae": {
+   "n_outlines": 4,
+   "distance_mm_before": 11.768596795317965,
+   "distance_mm_spine": 11.868685561604968,
+   "distance_mm_after": 11.968643566911165,
+   "distance_mm_heldout": 12.511991839716819,
+   "dice_before": 0.3539913510986442,
+   "dice_after": 0.3079473439526291
+  },
+  "ribs": {
+   "n_outlines": 24,
+   "distance_mm_before": 7.478187283678298,
+   "distance_mm_spine": 8.377085286923016,
+   "distance_mm_after": 7.4604365644873365,
+   "distance_mm_heldout": 8.51792607466535,
+   "dice_before": 0.5291880048848464,
+   "dice_after": 0.5095632278016048
+  },
+  "scapulae": {
+   "n_outlines": 2,
+   "distance_mm_before": 8.295702355253962,
+   "distance_mm_spine": 8.515947604809387,
+   "distance_mm_after": 8.387356582921047,
+   "distance_mm_heldout": 9.422145552619973,
+   "dice_before": 0.8092531558668192,
+   "dice_after": 0.8009937472085753
+  },
+  "spleen": {
+   "n_outlines": 2,
+   "distance_mm_before": 13.745677808086038,
+   "distance_mm_spine": 16.205626817279732,
+   "distance_mm_after": 15.53639740598702,
+   "distance_mm_heldout": 22.418461717613685,
+   "dice_before": 0.6409003279584389,
+   "dice_after": 0.6004885247926491
+  },
+  "sternum": {
+   "n_outlines": 2,
+   "distance_mm_before": 4.326097145458771,
+   "distance_mm_spine": 5.148249965647164,
+   "distance_mm_after": 4.7140844586617625,
+   "distance_mm_heldout": 5.477714494154744,
+   "dice_before": 0.7858906663974433,
+   "dice_after": 0.785327254557631
+  },
+  "thoracic vertebrae": {
+   "n_outlines": 24,
+   "distance_mm_before": 7.980300482096881,
+   "distance_mm_spine": 7.808928837426748,
+   "distance_mm_after": 7.729186292005113,
+   "distance_mm_heldout": 8.204168854809662,
+   "dice_before": 0.5119030789258219,
+   "dice_after": 0.5367257995820085
+  }
+ }
+}

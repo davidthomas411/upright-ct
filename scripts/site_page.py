@@ -1,4 +1,4 @@
-"""Build site/index.html from the like-for-like comparison (scripts/compare_build.py).
+﻿"""Build site/index.html from the like-for-like comparison (scripts/compare_build.py).
 
   python -I scripts/site_page.py <compare dir> <site dir>
 """
@@ -33,8 +33,12 @@ rows = []
 for f in FAMS:
     b = [p["families"][f]["distance_mm_before"] for p in pats if f in p["families"]]
     a = [p["families"][f]["distance_mm_after"] for p in pats if f in p["families"]]
-    rows.append("<tr><th scope='row'>%s</th><td>%d</td><td>%s</td><td>%s</td></tr>" % (f, len(b), cell(b), cell(a)))
-table = ("<table><thead><tr><th>Structure</th><th>Patients</th><th>Before deformation, mm</th><th>After deformation, mm</th></tr></thead>"
+    s = [p["families"][f]["distance_mm_spine"] for p in pats if f in p["families"]]
+    h = [p["families"][f]["distance_mm_heldout"] for p in pats if f in p["families"]]
+    better = sum(a_ < b_ for a_, b_ in zip(a, b))
+    rows.append("<tr><th scope='row'>%s</th><td>%d</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%d of %d</td></tr>" % (
+        f, len(b), cell(b), cell(s), cell(a), cell(h), better, len(b)))
+table = ("<table><thead><tr><th>Structure</th><th>Patients</th><th>Before, mm</th><th>After posture only, mm</th><th>After posture and breathing, mm</th><th>Same, held-out view, mm</th><th>Patients closer after</th></tr></thead>"
          "<tbody>%s</tbody></table>" % "".join(rows))
 
 cards = []
@@ -101,13 +105,17 @@ If the deformation is right, orange lies on white.</p></section>
 <div><span class="tag gen">GENERATED</span><b>5. CT, upright</b>The output: a CT in the posture of the real films.</div>
 </section>
 
-<section><h2>Result so far: __N__ patients, spine curvature only</h2>
+<section><h2>Result so far: __N__ patients, spine curvature and breathing</h2>
 <p>Mean distance between the outline on the real film and the outline on the generated film, in mm on the detector.
 Median over patients (range). Each patient's value is the median over that group's outlines on the frontal and side film.</p>
 <div class="tw">__TABLE__</div>
-<p class="muted">Reading: the deformation used here changes spinal curvature only, and it does not close the gap. Breathing
-(the films are at deep inspiration), arm position and breast position also differ between CT and films and are not yet
-in the deformation. They are the next steps.</p></section>
+<p class="muted">Posture: six spine numbers fitted to image similarity. Breathing: three numbers (diaphragm descent, chest
+expansion front to back and side to side) fitted to the organ outlines on the real films. Because breathing is fitted to
+the same outlines it is scored on, the held-out column repeats the score with breathing fitted on the other film only
+(frontal fitted, side scored, and the reverse). Arm position and breast position are not yet in the deformation.</p>
+<p><b>Reading.</b> With breathing fitted on both films, heart, lung and liver outlines move closer in most patients, by 1 to 2 mm in the median.
+In the held-out view they do not: the distance is larger than before any deformation. So this breathing fit does not yet
+carry from one film to the other, and the gain in the fitted column cannot be claimed as a result. Bones are unchanged throughout.</p></section>
 
 <h2>Patients</h2>
 <section class="cards">
@@ -121,7 +129,7 @@ __CARDS__
 <li>Distances are on the detector, not in the patient, and include any error in the fitted camera position.</li>
 <li>The generated films contain no arms: the lab's warp removes them from the CT.</li>
 <li>The CT organs in steps 1 and 5 are from TotalSegmentator and are moved by the same deformation as the CT.</li>
-<li>The deformation is the lab's skeleton rig (bones rigid, soft tissue interpolated) with six spine numbers fitted to the films by image similarity.</li>
+<li>The deformation is the lab's skeleton rig (bones rigid, soft tissue interpolated) with six spine numbers fitted to the films by image similarity, followed by a three-number breathing field. The breathing field scales ribs by a few percent instead of rotating them rigidly, and moves the lung bases as one sheet.</li>
 <li>Research output. Not for clinical use.</li></ul>
 <p class="muted">CT and films: LIDC-IDRI (TCIA), CC BY 3.0. CT organs: TotalSegmentator. Film organs: FleXray (weights CC BY-NC 4.0).
 Body model: MHR. Film calculation: DiffDRR. Rig and warp: 3d-mesh-demo-webcam.</p></section>
@@ -131,3 +139,5 @@ Body model: MHR. Film calculation: DiffDRR. Rig and warp: 3d-mesh-demo-webcam.</
 (site / "index.html").write_text(PAGE.replace("__N__", str(n)).replace("__TABLE__", table).replace("__CARDS__", "\n".join(cards))
                                  .replace("__DATE__", datetime.date.today().isoformat()), encoding="utf-8")
 print("wrote", site / "index.html", "patients:", n)
+
+

@@ -32,6 +32,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import rig_film_fit as rf  # noqa: E402
 import film_seg_score as fs  # noqa: E402
 import film_segment as fseg  # noqa: E402
+import breathing  # noqa: E402
+from scipy.optimize import minimize  # noqa: E402
 from diffdrr.pose import convert  # noqa: E402
 
 DEV = "cuda"
@@ -108,24 +110,68 @@ def run(pid, lab, batch, out_root, seg):
         with torch.no_grad():
             return films.drr(convert(r, t, parameterization="euler_angles", convention="ZXY")).sum(1).cpu().numpy()
 
-    gen = [generate(v, s) for v, s in zip(vols, FRACS)]                 # [step][view] H x W
     names = list(seg.label_names)
     tmp = out / "_tmp.png"
+    mm = [films.meta[v]["pixel_mm"] for v in VIEWS]
     seg_real = [fseg.segment_array(seg, r, tmp) > 127 for r in real]    # [view] C x H x W
+
+    # ---- breathing: three numbers fitted to the outlines on the real films
+    breath = breathing.Breath(rig, work / "rig_subject")
+    fit_fams = ("lungs", "heart", "liver", "ribs", "sternum")
+    fit_idx = {fm: [ci for ci, n in enumerate(names) if family(n) == fm] for fm in fit_fams}
+
+    def cost(theta, use_views):
+        g = generate(breath.apply(vols[-1], theta), 1.0)
+        tot = []
+        for vi in use_views:
+            sg = fseg.segment_array(seg, g[vi], tmp) > 127
+            for fm in fit_fams:
+                d = [outline_distance(seg_real[vi][ci], sg[ci], mm[vi]) if sg[ci].sum() >= MIN_PIX else 60.0
+                     for ci in fit_idx[fm] if seg_real[vi][ci].sum() >= MIN_PIX]
+                if d:
+                    tot.append(np.median(d))
+        return float(np.mean(tot))
+
+    def fit_breath(use_views):
+        best = {"x": np.zeros(3), "f": cost(np.zeros(3), use_views)}
+
+        def f(z):
+            th = np.array([z[0] * 100.0, z[1], z[2]])                     # descent searched in units of 100 mm
+            c = cost(th, use_views)
+            if c < best["f"]:
+                best.update(x=th, f=c)
+            return c
+        minimize(f, np.zeros(3), method="Powell", bounds=[(b[0] / s_, b[1] / s_) for b, s_ in zip(breathing.BOUNDS, (100.0, 1, 1))],
+                 options={"xtol": 5e-3, "ftol": 1e-4, "maxfev": 110})
+        return best["x"]
+
+    import time
+    t0 = time.time()
+    theta = fit_breath((0, 1))                 # used for the pictures and the main numbers
+    theta_front = fit_breath((0,))             # fitted on the frontal film only: the side film is then a held-out check
+    theta_side = fit_breath((1,))              # and the other way round
+    fit_s = time.time() - t0
+    print(pid, "breathing", dict(zip(breathing.NAMES, np.round(theta, 3))), "%.0f s" % fit_s, flush=True)
+
+    gen = [generate(breath.apply(v, theta * s), s) for v, s in zip(vols, FRACS)]      # [step][view] H x W
     seg_gen = [[fseg.segment_array(seg, g[vi], tmp) > 127 for vi in range(2)] for g in gen]
+    seg_of = lambda vol: [fseg.segment_array(seg, g_, tmp) > 127 for g_ in generate(vol, 1.0)]
+    seg_spine = seg_of(vols[-1])                                                     # posture only, no breathing
+    seg_held = [seg_of(breath.apply(vols[-1], theta_side))[0], seg_of(breath.apply(vols[-1], theta_front))[1]]
     tmp.unlink()
 
     # ---- numbers
-    mm = [films.meta[v]["pixel_mm"] for v in VIEWS]
     rows = []
     for vi, v in enumerate(VIEWS):
         for ci, n in enumerate(names):
-            r_, b_, a_ = seg_real[vi][ci], seg_gen[0][vi][ci], seg_gen[-1][vi][ci]
-            if ci == 0 or min(r_.sum(), b_.sum(), a_.sum()) < MIN_PIX:
+            r_, b_, a_, s_, h_ = seg_real[vi][ci], seg_gen[0][vi][ci], seg_gen[-1][vi][ci], seg_spine[vi][ci], seg_held[vi][ci]
+            if ci == 0 or min(r_.sum(), b_.sum(), a_.sum(), s_.sum(), h_.sum()) < MIN_PIX:
                 continue
             rows.append({"structure": n, "family": family(n), "view": v,
                          "distance_mm_before": outline_distance(r_, b_, mm[vi]),
+                         "distance_mm_spine": outline_distance(r_, s_, mm[vi]),
                          "distance_mm_after": outline_distance(r_, a_, mm[vi]),
+                         "distance_mm_heldout": outline_distance(r_, h_, mm[vi]),
                          "dice_before": 2 * float((r_ & b_).sum()) / float(r_.sum() + b_.sum()),
                          "dice_after": 2 * float((r_ & a_).sum()) / float(r_.sum() + a_.sum())})
     with open(out / "structures.csv", "w", newline="") as f:
@@ -136,8 +182,8 @@ def run(pid, lab, batch, out_root, seg):
     for fm in sorted({r["family"] for r in rows}):
         rr = [r for r in rows if r["family"] == fm]
         fam[fm] = {"n_outlines": len(rr), **{k: float(np.median([r[k] for r in rr])) for k in
-                                             ("distance_mm_before", "distance_mm_after", "dice_before", "dice_after")}}
-    summary = {"patient": pid, "deformation": "spine curvature only (6 numbers)", "pose_found": x.tolist(), "families": fam}
+                                             ("distance_mm_before", "distance_mm_spine", "distance_mm_after", "distance_mm_heldout", "dice_before", "dice_after")}}
+    summary = {"patient": pid, "deformation": "spine curvature (6 numbers, fitted to image similarity) and breathing (3 numbers, fitted to the film outlines)", "pose_found": x.tolist(), "breathing": dict(zip(breathing.NAMES, [float(v) for v in theta])), "breathing_frontal_only": [float(v) for v in theta_front], "breathing_side_only": [float(v) for v in theta_side], "breathing_fit_seconds": fit_s, "families": fam}
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
     print(pid, {k: "%.1f -> %.1f mm" % (v["distance_mm_before"], v["distance_mm_after"]) for k, v in fam.items()
                 if k in ("heart", "lungs", "liver", "thoracic vertebrae", "ribs")}, flush=True)
@@ -159,7 +205,7 @@ def run(pid, lab, batch, out_root, seg):
     vt = np.argwhere(np.isin(L, [i + 1 for i, g in enumerate(groups) if g.startswith("vertebra_t")]))
     c_spine = W.vox_to_mm(vt.mean(0))
 
-    def slices(p):
+    def slices(p, th):
         skin = rig.rest if not np.any(p) else rig.mhr.pose(p)[0]
         fld = W.field(W.atlas.pose(skin, spine="physio"), skin)
         tv = [k for k in fld["bones"] if W.label_names[k].startswith("vertebrae_T")]
@@ -174,12 +220,13 @@ def run(pid, lab, batch, out_root, seg):
             g[:, 1] = uu.ravel()
             g[:, 0 if key == "coronal" else 2] = vv.ravel()
             g[:, fixed] = val
+            g = g - breath.displacement(g, th)
             src = W.source_positions(fld, (g - t) @ R)
             res[key] = (W.sample(W.hu_c, src).reshape(uu.shape).astype(np.float32),
                         W.sample(L, src, order=0, cval=0).reshape(uu.shape))
         return res
 
-    ct0, ct1 = slices(pose(0.0)), slices(pose(1.0))
+    ct0, ct1 = slices(pose(0.0), np.zeros(3)), slices(pose(1.0), theta)
 
     # ---- frames
     f_tag, f_big, f_small = font(17, True), font(24), font(15)
@@ -264,7 +311,7 @@ def run(pid, lab, batch, out_root, seg):
         last = si == len(FRACS) - 1
         add(frame([film_panel(real[vi], [(seg_real[vi], WHITE, 2), (seg_gen[0][vi], BLUE, 1), (seg_gen[si][vi], ORANGE, 2)], vi == 1)
                    for vi in range(2)], "GENERATED", "outlines, deformation %d%%" % (100 * FRACS[si]),
-                  "Step 4. The CT is deformed (spine curvature only, so far). Orange: organs on the film generated from the deformed CT.",
+                  "Step 4. The CT is deformed (spine curvature and breathing). Orange: organs on the film generated from the deformed CT.",
                   ["real frontal film", "real side film"],
                   gap_text("distance_mm_after", "outline distance, real against generated (after)") if last else ""),
             3200 if last else 420, "4_generated_after" if last else None)
@@ -295,4 +342,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

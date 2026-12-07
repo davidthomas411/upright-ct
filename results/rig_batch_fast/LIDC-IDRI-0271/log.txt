@@ -62,3 +62,35 @@ CT grid (240, 240, 195) at 1.5 mm; structures written: 85
   ribs: 24 sternum: True
 
 >>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/rig_chest.py C:\Users\DT\Documents\Thomas-lab\web-demo-skel\3d-mesh-demo-webcam C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0271\rig_subject C:\Users\DT\Documents\Thomas-lab\web-demo-skel\Fast-SAM-3D-Body\mhr_rest_kp.npz C:\Users\DT\Documents\Thomas-lab\web-demo-skel\3d-mesh-demo-webcam\atlas\subjects\s1159\atlas C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0271\rig_chest
+85 non-empty structures; CT (240, 240, 195) @ (np.float32(1.5), np.float32(1.5), np.float32(1.5)) mm
+chest registration: 37 bone centroids, scale 1.065, bone residual mean 12.7 max 27.8 mm; torso skin to body model mean 22.2 mm before and 12.5 mm after the skin rounds (p95 45.7)
+  containment round 0: 4.0% of vertices shallower than their margin, 0.4% outside the skin
+  containment round 1: 2.2% of vertices shallower than their margin, 0.2% outside the skin
+  containment round 2: 1.2% of vertices shallower than their margin, 0.1% outside the skin
+  containment round 3: 0.8% of vertices shallower than their margin, 0.1% outside the skin
+    seat_bone: scale 0.999, shift [-0.1  1.9  3. ] mm, rot [ 0.1 -0.   0. ] deg, E=1.08
+  after bone fits: 0.1% of vertices outside the skin
+joints: gh_l, sc_l, ac_l, gh_r, sc_r, ac_r + 24 costovertebral
+segment skin support: {'head': 5489, 'pelvis': 467, 'lumbar': 226, 'thorax_low': 168, 'thorax_up': 248, 'shoulder_l': 108, 'uparm_l': 213, 'thigh_l': 231, 'shoulder_r': 108, 'uparm_r': 212, 'thigh_r': 231}  spine levels {'pelvis': np.float64(-0.956), 'lumbar': np.float64(-1.096), 'thorax_low': -1.234, 'thorax_up': -1.384, 'C7': -1.441, 'C2': np.float64(-1.586), 'hip_y': -0.906}
+wrote C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0271\rig_chest\atlas.json/.bin: 85 structures (47 rigid bones), 139880 tris, 2.55 MB
+atlas build: 78 s
+structures matched: 85  mismatches: 0
+  skull          similarity-fit residual mean/max (mm): 0.00 / 0.00
+  rib_left_5     similarity-fit residual mean/max (mm): 0.00 / 0.00
+  sternum        similarity-fit residual mean/max (mm): 0.00 / 0.00
+  scapula_left   similarity-fit residual mean/max (mm): 0.00 / 0.00
+  humerus_left   similarity-fit residual mean/max (mm): 0.00 / 0.00
+  liver          similarity-fit residual mean/max (mm): 19.18 / 38.10
+CT skin vertices: 61186  median distance to the MHR skin after registration (mm): 8.8
+global CT->rest similarity: scale 1.0649 (mm->m x1000) saved to C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0271\rig_chest\corr.npz
+correspondence: 22 s
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/rig_film_fit_fast.py C:\Users\DT\Documents\Thomas-lab\web-demo-skel\3d-mesh-demo-webcam C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0271\rig_subject C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0271\rig_chest C:\Users\DT\Documents\Thomas-lab\web-demo-skel\Fast-SAM-3D-Body\mhr_rest_kp.npz C:\Users\DT\Documents\Thomas-lab\web-demo-skel\Fast-SAM-3D-Body\checkpoints\sam-3d-body-dinov3\assets\mhr_model.pt C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0271\pp results\rig_batch_fast\LIDC-IDRI-0271\poses.pt results\rig_batch_fast\LIDC-IDRI-0271 --mode real
+C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+set-up 16 s; one GPU pose 0.146 s; rigid bones 45
+real round 1: 150 evaluations, 21 s, similarity (GPU blend) 0.3220, pose [-0.043 -0.008 -0.04  -0.017  0.013 -0.006]
+real round 2: 300 evaluations, 43 s, similarity (GPU blend) 0.3242, pose [-0.029 -0.007 -0.057 -0.024  0.01  -0.019]
+real: similarity rest 0.3089 / 0.3058, CTWarper at the found pose 0.3176 / 0.3375, GPU blend 0.3164 / 0.3319; search 43 s, final CTWarper warp 1.2 s
+{"evals": 300, "seconds": 43.843276500701904, "pose_found": [-0.028573301958988787, -0.007404040594779868, -0.057059890631473154, -0.023565258332885627, 0.009676809351882453, -0.018637802974039462], "similarity_rest": [0.30890288949012756, 0.30582207441329956], "similarity_fit": [0.31757456064224243, 0.33752888441085815], "similarity_fit_gpu_blend": [0.31642764806747437, 0.3318819999694824], "kyphosis_deg": {"rest": 18.394890108047615, "fit": 16.09822405226671}, "T1_vs_T12_rotation_deg": 6.507515808657647}
+finished
