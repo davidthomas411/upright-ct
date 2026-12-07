@@ -1,0 +1,181 @@
+fit,bone,centroid_error_mm,dice
+unfitted,vertebrae_L2,0.64,0.99
+unfitted,vertebrae_L1,0.0,1.0
+unfitted,vertebrae_T12,0.0,1.0
+unfitted,vertebrae_T11,0.0,1.0
+unfitted,vertebrae_T10,0.0,1.0
+unfitted,vertebrae_T9,2.41,0.837
+unfitted,vertebrae_T8,2.93,0.775
+unfitted,vertebrae_T7,5.4,0.57
+unfitted,vertebrae_T6,7.04,0.492
+unfitted,vertebrae_T5,9.43,0.367
+unfitted,vertebrae_T4,12.2,0.298
+unfitted,vertebrae_T3,14.79,0.208
+unfitted,vertebrae_T2,16.5,0.197
+unfitted,vertebrae_T1,19.19,0.207
+unfitted,vertebrae_C7,22.48,0.103
+unfitted,humerus_left,23.89,0.258
+unfitted,humerus_right,19.11,0.379
+unfitted,scapula_left,15.51,0.251
+unfitted,scapula_right,13.73,0.152
+unfitted,clavicula_left,22.05,0.005
+unfitted,clavicula_right,20.43,0.283
+unfitted,rib_left_1,20.62,0.126
+unfitted,rib_left_2,18.38,0.068
+unfitted,rib_left_3,18.39,0.071
+unfitted,rib_left_4,15.73,0.101
+unfitted,rib_left_5,14.14,0.102
+unfitted,rib_left_6,13.64,0.175
+unfitted,rib_left_7,9.66,0.229
+unfitted,rib_left_8,7.71,0.312
+unfitted,rib_left_9,5.8,0.466
+unfitted,rib_left_10,5.15,0.353
+unfitted,rib_left_11,4.03,0.418
+unfitted,rib_right_1,16.27,0.147
+unfitted,rib_right_2,13.53,0.131
+unfitted,rib_right_3,10.94,0.189
+unfitted,rib_right_4,7.09,0.134
+unfitted,rib_right_5,5.65,0.099
+unfitted,rib_right_6,2.68,0.197
+unfitted,rib_right_7,1.12,0.319
+unfitted,rib_right_8,1.74,0.406
+unfitted,rib_right_9,2.54,0.451
+unfitted,rib_right_10,3.57,0.508
+unfitted,rib_right_11,3.66,0.371
+unfitted,rib_right_12,2.84,0.569
+unfitted,sternum,13.9,0.6
+synthetic lam=0,vertebrae_L2,2.1,0.808
+synthetic lam=0,vertebrae_L1,3.68,0.794
+synthetic lam=0,vertebrae_T12,4.2,0.727
+synthetic lam=0,vertebrae_T11,3.34,0.756
+synthetic lam=0,vertebrae_T10,4.1,0.685
+synthetic lam=0,vertebrae_T9,2.34,0.824
+synthetic lam=0,vertebrae_T8,1.84,0.827
+synthetic lam=0,vertebrae_T7,3.9,0.682
+synthetic lam=0,vertebrae_T6,2.94,0.721
+synthetic lam=0,vertebrae_T5,2.65,0.714
+synthetic lam=0,vertebrae_T4,2.19,0.735
+synthetic lam=0,vertebrae_T3,3.12,0.739
+synthetic lam=0,vertebrae_T2,3.95,0.643
+synthetic lam=0,vertebrae_T1,5.82,0.415
+synthetic lam=0,vertebrae_C7,5.07,0.431
+synthetic lam=0,humerus_left,2.2,0.862
+synthetic lam=0,humerus_right,2.86,0.858
+synthetic lam=0,scapula_left,1.89,0.684
+synthetic lam=0,scapula_right,2.46,0.749
+synthetic lam=0,clavicula_left,1.5,0.754
+synthetic lam=0,clavicula_right,2.19,0.752
+synthetic lam=0,rib_left_1,3.28,0.606
+synthetic lam=0,rib_left_2,5.94,0.595
+synthetic lam=0,rib_left_3,4.32,0.43
+synthetic lam=0,rib_left_4,2.18,0.552
+synthetic lam=0,rib_left_5,3.98,0.613
+synthetic lam=0,rib_left_6,8.15,0.596
+synthetic lam=0,rib_left_7,1.3,0.554
+synthetic lam=0,rib_left_8,8.02,0.402
+synthetic lam=0,rib_left_9,6.62,0.56
+synthetic lam=0,rib_left_10,6.36,0.388
+synthetic lam=0,rib_left_11,5.65,0.402
+synthetic lam=0,rib_right_1,4.86,0.441
+synthetic lam=0,rib_right_2,4.11,0.464
+synthetic lam=0,rib_right_3,1.67,0.465
+synthetic lam=0,rib_right_4,5.65,0.572
+synthetic lam=0,rib_right_5,2.5,0.679
+synthetic lam=0,rib_right_6,3.82,0.637
+synthetic lam=0,rib_right_7,4.55,0.697
+synthetic lam=0,rib_right_8,6.0,0.541
+synthetic lam=0,rib_right_9,2.34,0.576
+synthetic lam=0,rib_right_10,3.1,0.524
+synthetic lam=0,rib_right_11,5.15,0.416
+synthetic lam=0,rib_right_12,5.98,0.525
+synthetic lam=0,sternum,2.77,0.783
+synthetic lam=0.0001,vertebrae_L2,2.01,0.801
+synthetic lam=0.0001,vertebrae_L1,3.48,0.76
+synthetic lam=0.0001,vertebrae_T12,4.28,0.741
+synthetic lam=0.0001,vertebrae_T11,3.31,0.757
+synthetic lam=0.0001,vertebrae_T10,4.0,0.714
+synthetic lam=0.0001,vertebrae_T9,2.38,0.807
+synthetic lam=0.0001,vertebrae_T8,2.09,0.815
+synthetic lam=0.0001,vertebrae_T7,4.33,0.674
+synthetic lam=0.0001,vertebrae_T6,2.82,0.711
+synthetic lam=0.0001,vertebrae_T5,2.29,0.752
+synthetic lam=0.0001,vertebrae_T4,2.58,0.714
+synthetic lam=0.0001,vertebrae_T3,3.72,0.726
+synthetic lam=0.0001,vertebrae_T2,3.36,0.74
+synthetic lam=0.0001,vertebrae_T1,2.79,0.669
+synthetic lam=0.0001,vertebrae_C7,3.25,0.536
+synthetic lam=0.0001,humerus_left,2.83,0.853
+synthetic lam=0.0001,humerus_right,2.46,0.869
+synthetic lam=0.0001,scapula_left,2.48,0.649
+synthetic lam=0.0001,scapula_right,2.29,0.745
+synthetic lam=0.0001,clavicula_left,1.47,0.741
+synthetic lam=0.0001,clavicula_right,2.35,0.738
+synthetic lam=0.0001,rib_left_1,7.29,0.535
+synthetic lam=0.0001,rib_left_2,13.0,0.36
+synthetic lam=0.0001,rib_left_3,2.6,0.456
+synthetic lam=0.0001,rib_left_4,2.92,0.526
+synthetic lam=0.0001,rib_left_5,3.19,0.632
+synthetic lam=0.0001,rib_left_6,4.37,0.609
+synthetic lam=0.0001,rib_left_7,2.76,0.602
+synthetic lam=0.0001,rib_left_8,5.85,0.453
+synthetic lam=0.0001,rib_left_9,7.11,0.567
+synthetic lam=0.0001,rib_left_10,7.25,0.541
+synthetic lam=0.0001,rib_left_11,6.61,0.397
+synthetic lam=0.0001,rib_right_1,3.38,0.51
+synthetic lam=0.0001,rib_right_2,2.23,0.447
+synthetic lam=0.0001,rib_right_3,4.48,0.527
+synthetic lam=0.0001,rib_right_4,2.61,0.54
+synthetic lam=0.0001,rib_right_5,1.19,0.657
+synthetic lam=0.0001,rib_right_6,3.11,0.662
+synthetic lam=0.0001,rib_right_7,3.87,0.679
+synthetic lam=0.0001,rib_right_8,2.73,0.504
+synthetic lam=0.0001,rib_right_9,4.52,0.557
+synthetic lam=0.0001,rib_right_10,3.55,0.544
+synthetic lam=0.0001,rib_right_11,7.22,0.458
+synthetic lam=0.0001,rib_right_12,5.47,0.605
+synthetic lam=0.0001,sternum,2.97,0.791
+synthetic lam=0.001,vertebrae_L2,2.08,0.799
+synthetic lam=0.001,vertebrae_L1,3.66,0.744
+synthetic lam=0.001,vertebrae_T12,3.71,0.764
+synthetic lam=0.001,vertebrae_T11,3.38,0.747
+synthetic lam=0.001,vertebrae_T10,3.71,0.716
+synthetic lam=0.001,vertebrae_T9,2.13,0.836
+synthetic lam=0.001,vertebrae_T8,1.95,0.811
+synthetic lam=0.001,vertebrae_T7,3.85,0.685
+synthetic lam=0.001,vertebrae_T6,3.32,0.687
+synthetic lam=0.001,vertebrae_T5,2.15,0.749
+synthetic lam=0.001,vertebrae_T4,2.87,0.692
+synthetic lam=0.001,vertebrae_T3,3.05,0.723
+synthetic lam=0.001,vertebrae_T2,2.93,0.747
+synthetic lam=0.001,vertebrae_T1,2.7,0.713
+synthetic lam=0.001,vertebrae_C7,2.76,0.59
+synthetic lam=0.001,humerus_left,2.57,0.857
+synthetic lam=0.001,humerus_right,3.09,0.871
+synthetic lam=0.001,scapula_left,2.09,0.72
+synthetic lam=0.001,scapula_right,2.34,0.754
+synthetic lam=0.001,clavicula_left,0.51,0.776
+synthetic lam=0.001,clavicula_right,2.6,0.725
+synthetic lam=0.001,rib_left_1,2.64,0.587
+synthetic lam=0.001,rib_left_2,5.92,0.521
+synthetic lam=0.001,rib_left_3,3.79,0.473
+synthetic lam=0.001,rib_left_4,4.67,0.465
+synthetic lam=0.001,rib_left_5,2.35,0.602
+synthetic lam=0.001,rib_left_6,2.58,0.607
+synthetic lam=0.001,rib_left_7,5.04,0.667
+synthetic lam=0.001,rib_left_8,2.89,0.524
+synthetic lam=0.001,rib_left_9,6.98,0.499
+synthetic lam=0.001,rib_left_10,7.79,0.501
+synthetic lam=0.001,rib_left_11,9.96,0.349
+synthetic lam=0.001,rib_right_1,3.42,0.493
+synthetic lam=0.001,rib_right_2,2.98,0.438
+synthetic lam=0.001,rib_right_3,1.64,0.48
+synthetic lam=0.001,rib_right_4,2.0,0.509
+synthetic lam=0.001,rib_right_5,1.41,0.597
+synthetic lam=0.001,rib_right_6,2.97,0.65
+synthetic lam=0.001,rib_right_7,2.26,0.652
+synthetic lam=0.001,rib_right_8,2.68,0.495
+synthetic lam=0.001,rib_right_9,7.28,0.534
+synthetic lam=0.001,rib_right_10,4.28,0.535
+synthetic lam=0.001,rib_right_11,8.05,0.379
+synthetic lam=0.001,rib_right_12,4.21,0.583
+synthetic lam=0.001,sternum,2.59,0.798

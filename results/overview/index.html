@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Supine CT to film posture with the lab rig</title>
+<style>
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #111; background: #fff; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; line-height: 1.45; }
+h1 { font-size: 1.5rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
+img { max-width: 100%; border: 1px solid #ccc; }
+p.note { color: #444; font-size: 0.92rem; }
+</style>
+</head>
+<body>
+<h1>Supine CT to the posture on the patient's films, with the lab rig</h1>
+<p>One patient, LIDC-IDRI-0166: a supine chest CT and a frontal and side chest film. All images are this patient's CT (as
+scanned, or posed by the rig), the patient's real films, or projections of that CT. Grid 3 mm. Made on 2026-12-07.</p>
+
+<h2>The steps</h2>
+<img src="method_steps.png" alt="Five steps from supine CT to posed CT">
+<p>1. The supine CT. 2. TotalSegmentator finds each bone; each becomes a rigid body (48 here). 3. The lab rig links them:
+vertebrae in a chain, ribs on their vertebrae. A body-model pose moves the chain. 4. The patient's real films, taken
+out of the supine position. 5. A search tries poses until films simulated from the posed CT match the real films
+(300 poses, 45 s on the GPU), then the CT is warped to that pose with the lab's <code>CTWarper</code>.</p>
+
+<h2>The rig moving the CT: known test pose</h2>
+<img src="known_pose.gif" alt="Animation of the CT posed by the rig, known test pose">
+<p class="note">A pose chosen by us, to test the search: thoracic curvature proxy 25.6 degrees as scanned, 29.9 degrees
+posed. From films simulated at this pose, the search recovered the vertebra positions to 0.28 mm median (17 vertebrae,
+one CT). The truth was made by the same rig, so this shows the search works, not that the rig matches a real posture
+change.</p>
+
+<h2>The same, for the pose found from the real films</h2>
+<img src="real_fit.gif" alt="Animation of the CT posed by the rig, pose fitted to the real films">
+<p class="note">One patient. The change found is small: curvature proxy 25.6 to 22.4 degrees with the GPU search, and
+25.6 to 24.7 degrees with the earlier CPU search. The two searches disagree by more than either moved the spine, so this
+result is not stable yet. The posture on the films is not recorded. The rig does not model breathing; the real films
+show larger lungs than the CT.</p>
+
+<h2>Before and after</h2>
+<img src="before_after.png" alt="CT before and after the rig pose, both poses">
+</body>
+</html>

@@ -1,0 +1,19 @@
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/polypose_trial.py C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0166\pp results\rig_batch_fast\LIDC-IDRI-0166 rigid --orientation PA --source-to-centre -1650 --z-starts -40 0 40 --rigid-iters 200
+frontal start dz -40: similarity 0.163 -> 0.173, rot deg [-0.1  2.7  0.4], xyz [-6.0000e-01 -1.6383e+03 -3.8100e+01]
+frontal start dz +0: similarity 0.299 -> 0.438, rot deg [ 3.7  1.1 -0.1], xyz [    6.  -1704.8     5.4]
+frontal start dz +40: similarity 0.212 -> 0.372, rot deg [ -1.6 -12.   -0.4], xyz [    5.6 -1717.4    11.5]
+lateral start dz -40: similarity 0.160 -> 0.399, rot deg [86.5 -1.5  2. ], xyz [    9.1 -1559.7     2.8]
+lateral start dz +0: similarity 0.266 -> 0.399, rot deg [86.5 -1.5  2. ], xyz [    9.1 -1559.7     2.8]
+lateral start dz +40: similarity 0.180 -> 0.397, rot deg [88.7  1.3  1.2], xyz [ 1.0100e+01 -1.5624e+03  6.0000e-01]
+wrote results\rig_batch_fast\LIDC-IDRI-0166\rigid_fit.png
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/rig_film_fit_fast.py C:\Users\DT\Documents\Thomas-lab\web-demo-skel\3d-mesh-demo-webcam C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0166\rig_subject C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0166\rig_chest C:\Users\DT\Documents\Thomas-lab\web-demo-skel\Fast-SAM-3D-Body\mhr_rest_kp.npz C:\Users\DT\Documents\Thomas-lab\web-demo-skel\Fast-SAM-3D-Body\checkpoints\sam-3d-body-dinov3\assets\mhr_model.pt C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0166\pp results\rig_batch_fast\LIDC-IDRI-0166\poses.pt results\rig_batch_fast\LIDC-IDRI-0166 --mode real
+C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+set-up 21 s; one GPU pose 0.188 s; rigid bones 48
+real round 1: 150 evaluations, 22 s, similarity (GPU blend) 0.4124, pose [ 0.03   0.002 -0.004  0.003 -0.01  -0.032]
+real round 2: 300 evaluations, 43 s, similarity (GPU blend) 0.4174, pose [ 0.033 -0.002 -0.018 -0.005 -0.011 -0.075]
+real: similarity rest 0.4220 / 0.3668, CTWarper at the found pose 0.4220 / 0.3952, GPU blend 0.4339 / 0.4009; search 43 s, final CTWarper warp 1.4 s
+{"evals": 300, "seconds": 44.679086208343506, "pose_found": [0.032531470333248616, -0.0018511538500537417, -0.017586336281757237, -0.004596535950027905, -0.010979407870089736, -0.07547179511347119], "similarity_rest": [0.42203614115715027, 0.36684373021125793], "similarity_fit": [0.42195019125938416, 0.39516904950141907], "similarity_fit_gpu_blend": [0.43394923210144043, 0.4009186327457428], "kyphosis_deg": {"rest": 25.57745753289224, "fit": 22.41125115961671}, "T1_vs_T12_rotation_deg": 3.879017558742632}
+finished

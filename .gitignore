@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+data/
+ext/
+.claude/
+results/**/*.nii
+results/**/*.nii.gz
+results/**/*.npz
+results/**/*.npy
+*.dcm
+*.safetensors

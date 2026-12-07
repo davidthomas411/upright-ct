@@ -1,0 +1,15 @@
+vertebra,rotation_vs_rest_deg,shift_vs_rest_mm
+vertebrae_C7,0.97,1.64
+vertebrae_L1,1.87,1.42
+vertebrae_T1,0.97,1.17
+vertebrae_T10,1.2,0.17
+vertebrae_T11,1.53,0.36
+vertebrae_T12,1.73,0.79
+vertebrae_T2,0.81,0.71
+vertebrae_T3,0.61,0.31
+vertebrae_T4,0.44,0.23
+vertebrae_T5,0.27,0.42
+vertebrae_T6,0.18,0.57
+vertebrae_T7,0.33,0.59
+vertebrae_T8,0.59,0.53
+vertebrae_T9,0.88,0.38

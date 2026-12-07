@@ -1,0 +1,18 @@
+# Python 3.10 or newer. Install PyTorch with CUDA first (see scripts/setup_env.ps1), then:
+numpy
+scipy
+pandas
+matplotlib
+scikit-image
+SimpleITK
+nibabel
+pydicom
+itk-elastix
+TotalSegmentator
+# Optional: learned registration
+# unigradicon
+# Optional: ANTs registration (Windows wheels exist for Python 3.10 to 3.13)
+# antspyx
+# Only for the LIDC film pilot in pilot_lidc/
+# torchxrayvision
+# pillow

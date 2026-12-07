@@ -1,0 +1,64 @@
+﻿Chest-only CT registration for anatomy/atlas_build.py (written 2026-12-07 against commit a1c6f1c, branch gantry-recording).
+Not applied to the lab repo. The study runs the same logic in memory from scripts/rig_chest.py.
+Apply from the repo root with: git apply chest_registration.patch
+Use: set ATLAS_CHEST_REF to a reference atlas prefix (for example atlas/subjects/s1159/atlas). Scans with both femoral heads are unaffected.
+
+diff --git a/a/anatomy/atlas_build.py b/b/anatomy/atlas_build.py
+index 6063ef3..009329b 100644
+--- a/a/anatomy/atlas_build.py
++++ b/b/anatomy/atlas_build.py
+@@ -150,6 +150,8 @@ class Warp:
+ def register_to_mhr(skin_v_mm, masks, affine, mhr_v, mhr_joints, rounds=(8.0, 3.0, 1.0), n_ctrl=900,
+                     verbose=True):
+     lm = ct_landmarks(masks, affine)
++    if not ("lHip" in lm and "rHip" in lm) and os.environ.get("ATLAS_CHEST_REF"):
++        return register_chest_to_mhr(skin_v_mm, masks, affine, mhr_v, lm, os.environ["ATLAS_CHEST_REF"], rounds, n_ctrl, verbose)
+     names = [k for k in lm if k in MHR_KP and not (k == "neck" and os.environ.get("ATLAS_NO_NECK"))]   # neck keypoint is unreliable for flexed/kyphotic supine scans
+     src = np.array([lm[k] for k in names]) / 1000.0
+     dst = np.array([mhr_joints[MHR_KP[k]] for k in names])
+@@ -198,6 +200,45 @@ def register_to_mhr(skin_v_mm, masks, affine, mhr_v, mhr_joints, rounds=(8.0, 3.
+     return warp, lm
+ 
+ 
++def register_chest_to_mhr(skin_v_mm, masks, affine, mhr_v, lm, ref_prefix, rounds=(8.0, 3.0, 1.0), n_ctrl=900, verbose=True):
++    """Registration for a chest-only CT (no femoral heads; arms raised, so the humeral heads are no guide to body size).
++    Similarity fit of the thoracic vertebra, rib and sternum centroids onto the same bones of a reference atlas that is
++    already in the MHR rest frame (ref_prefix, e.g. atlas/subjects/s1159/atlas), then the same thin-plate skin rounds as
++    register_to_mhr, with the band limited to the scanned length and to the rib cage width + 4 cm."""
++    from .runtime import Atlas
++    ref = {s["name"]: np.asarray(s["centroid"], float) for s in Atlas(ref_prefix).structures
++           if s["name"].startswith(("vertebrae_T", "rib_", "sternum"))}
++    names = sorted(n for n in masks if n in ref)
++    src = np.array([mask_points(masks[n], affine).mean(0) for n in names]) / 1000.0
++    dst = np.array([ref[n] for n in names])
++    s, R, t = umeyama(src, dst)
++    warp = Warp(s / 1000.0, R, t)
++    if verbose:
++        err = np.linalg.norm(warp(src * 1000.0) - dst, axis=1)
++        print(f"chest registration on {len(names)} bone centroids  similarity scale={s:.3f}  residual mean/max (mm) {err.mean() * 1000:.1f} / {err.max() * 1000:.1f}")
++    cur = warp(skin_v_mm)
++    y_top, y_bot = cur[:, 1].min() + 0.02, cur[:, 1].max() - 0.02
++    xr = warp(np.vstack([mask_points(masks[n], affine) for n in masks if n.startswith(("rib_", "sternum"))]))[:, 0]
++    x_mid, x_lim = 0.5 * (xr.min() + xr.max()), 0.5 * (xr.max() - xr.min()) + 0.04
++    in_band = lambda p: (p[:, 1] > y_top) & (p[:, 1] < y_bot) & (np.abs(p[:, 0] - x_mid) < x_lim)
++    mhr_sel = np.flatnonzero(in_band(mhr_v))
++    sub_tree = cKDTree(mhr_v[mhr_sel])
++    rng = np.random.default_rng(0)
++    for smooth in rounds:
++        cur = warp(skin_v_mm)
++        sel = np.flatnonzero(in_band(cur))
++        sel = rng.choice(sel, min(n_ctrl, len(sel)), replace=False)
++        d, j = sub_tree.query(cur[sel])
++        tgt = mhr_v[mhr_sel[j]]
++        keep = d < np.percentile(d, 85)
++        warp.fields.append(RBFInterpolator(cur[sel][keep], (tgt - cur[sel])[keep], kernel="thin_plate_spline", smoothing=smooth * 1e-3, degree=1))
++        if verbose:
++            after = warp(skin_v_mm)
++            d2, _ = sub_tree.query(after[in_band(after)])
++            print(f"  round smooth={smooth}: torso skin->MHR  mean {d2.mean() * 1000:.1f} mm  p95 {np.percentile(d2, 95) * 1000:.1f} mm")
++    return warp, lm
++
++
+ # ---------------------------------------------------------------- rigid bone placement
+ def is_bone(name):
+     from . import rig

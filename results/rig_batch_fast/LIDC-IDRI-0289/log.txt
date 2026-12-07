@@ -1,0 +1,96 @@
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/tcia_get_series.py 1.3.6.1.4.1.14519.5.2.1.6279.6001.219618492426142913407827034169 C:\Users\david\Documents\Thomas-lab\reposing-study\data\lidc\LIDC-IDRI-0289_ct
+downloaded 31.2 MB in 10.8 s
+files: 118
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/dicom_to_nifti.py C:\Users\david\Documents\Thomas-lab\reposing-study\data\lidc\LIDC-IDRI-0289_ct C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\ct.nii.gz
+series in folder: 1 slices used: 117
+PatientPosition: FFS
+ImageOrientationPatient: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+size: (512, 512, 117) spacing mm: (0.898, 0.898, 2.5)
+HU min -2048 max 3062
+wrote C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\ct.nii.gz
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\TotalSegmentator.exe -i C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\ct.nii.gz -o C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\seg_ml.nii.gz --ml
+C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Lib\site-packages\torch\jit\_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+  0%|          | 0/18 [00:00<?, ?it/s]  6%|▌         | 1/18 [00:01<00:24,  1.46s/it] 33%|███▎      | 6/18 [00:01<00:02,  4.97it/s] 50%|█████     | 9/18 [00:01<00:01,  6.72it/s] 61%|██████    | 11/18 [00:01<00:00,  7.83it/s] 72%|███████▏  | 13/18 [00:02<00:00,  8.79it/s] 83%|████████▎ | 15/18 [00:02<00:00,  9.72it/s] 94%|█████████▍| 17/18 [00:02<00:00, 10.52it/s]100%|██████████| 18/18 [00:02<00:00,  7.11it/s]
+  0%|          | 0/18 [00:00<?, ?it/s]  6%|▌         | 1/18 [00:00<00:02,  7.28it/s] 33%|███▎      | 6/18 [00:00<00:00, 25.95it/s] 50%|█████     | 9/18 [00:00<00:00, 18.08it/s] 67%|██████▋   | 12/18 [00:00<00:00, 15.39it/s] 78%|███████▊  | 14/18 [00:00<00:00, 14.55it/s] 89%|████████▉ | 16/18 [00:01<00:00, 14.01it/s]100%|██████████| 18/18 [00:01<00:00, 13.65it/s]100%|██████████| 18/18 [00:01<00:00, 14.90it/s]
+  0%|          | 0/18 [00:00<?, ?it/s]  6%|▌         | 1/18 [00:00<00:02,  7.52it/s] 33%|███▎      | 6/18 [00:00<00:00, 27.20it/s] 50%|█████     | 9/18 [00:00<00:00, 18.53it/s] 67%|██████▋   | 12/18 [00:00<00:00, 15.90it/s] 78%|███████▊  | 14/18 [00:00<00:00, 15.00it/s] 89%|████████▉ | 16/18 [00:01<00:00, 14.39it/s]100%|██████████| 18/18 [00:01<00:00, 13.97it/s]100%|██████████| 18/18 [00:01<00:00, 15.33it/s]
+  0%|          | 0/18 [00:00<?, ?it/s]  6%|▌         | 1/18 [00:00<00:02,  7.30it/s] 33%|███▎      | 6/18 [00:00<00:00, 26.51it/s] 50%|█████     | 9/18 [00:00<00:00, 18.25it/s] 67%|██████▋   | 12/18 [00:00<00:00, 15.30it/s] 78%|███████▊  | 14/18 [00:00<00:00, 14.66it/s] 89%|████████▉ | 16/18 [00:01<00:00, 14.05it/s]100%|██████████| 18/18 [00:01<00:00, 13.70it/s]100%|██████████| 18/18 [00:01<00:00, 14.98it/s]
+  0%|          | 0/18 [00:00<?, ?it/s] 28%|██▊       | 5/18 [00:00<00:00, 39.62it/s] 50%|█████     | 9/18 [00:00<00:00, 18.12it/s] 67%|██████▋   | 12/18 [00:00<00:00, 15.70it/s] 78%|███████▊  | 14/18 [00:00<00:00, 14.88it/s] 89%|████████▉ | 16/18 [00:01<00:00, 14.00it/s]100%|██████████| 18/18 [00:01<00:00, 13.61it/s]100%|██████████| 18/18 [00:01<00:00, 15.44it/s]
+
+If you use this tool please cite: https://pubs.rsna.org/doi/10.1148/ryai.230024
+
+Resampling...
+  Resampled in 1.74s
+Predicting part 1 of 5 ...
+Predicting part 2 of 5 ...
+Predicting part 3 of 5 ...
+Predicting part 4 of 5 ...
+Predicting part 5 of 5 ...
+  Predicted in 85.24s
+Resampling...
+  Resampled in 0.52s
+Saving segmentations...
+  Saved in 0.23s
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/polypose_prep.py C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\ct.nii.gz C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\seg_ml.nii.gz C:\Users\david\Documents\Thomas-lab\reposing-study\data\lidc_films\LIDC-IDRI-0289_film C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\pp
+CT (153, 153, 98) at 3.0 mm; rigid bodies: 45
+  vertebrae_L1, vertebrae_T12, vertebrae_T11, vertebrae_T10, vertebrae_T9, vertebrae_T8, vertebrae_T7, vertebrae_T6, vertebrae_T5, vertebrae_T4, vertebrae_T3, vertebrae_T2, vertebrae_T1, vertebrae_C7, vertebrae_C6, humerus_left, humerus_right, scapula_left, scapula_right, clavicula_left, clavicula_right, rib_left_1, rib_left_2, rib_left_3, rib_left_4, rib_left_5, rib_left_6, rib_left_7, rib_left_8, rib_left_9, rib_left_10, rib_left_11, rib_left_12, rib_right_1, rib_right_2, rib_right_3, rib_right_4, rib_right_5, rib_right_6, rib_right_7, rib_right_8, rib_right_9, rib_right_10, rib_right_11, sternum
+orientation: LPS
+film frontal (252, 252) pixel 1.556 mm orientation ['L', 'F']
+film lateral (252, 252) pixel 1.556 mm orientation ['P', 'F']
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/polypose_trial.py C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\pp results\rig_batch_fast\LIDC-IDRI-0289 rigid --orientation PA --source-to-centre -1650 --z-starts -40 0 40 --rigid-iters 200
+frontal start dz -40: similarity 0.132 -> 0.225, rot deg [ 6.  -3.7  1.5], xyz [   -2.  -1610.3   -35.1]
+frontal start dz +0: similarity 0.134 -> 0.156, rot deg [ 0.7 -2.6 -0.5], xyz [ 1.4000e+00 -1.6145e+03  2.0000e+00]
+frontal start dz +40: similarity 0.146 -> 0.168, rot deg [-0.7  2.9  1.7], xyz [   -2.4 -1620.2    31.6]
+lateral start dz -40: similarity 0.169 -> 0.303, rot deg [95.5 -2.5  2.3], xyz [   21.5 -1582.3   -33.2]
+lateral start dz +0: similarity 0.189 -> 0.285, rot deg [90.2 -2.   4.4], xyz [   16.3 -1579.1   -18.8]
+lateral start dz +40: similarity 0.157 -> 0.198, rot deg [91.3  2.5 -0.9], xyz [    7.7 -1616.2    21.9]
+wrote results\rig_batch_fast\LIDC-IDRI-0289\rigid_fit.png
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/rig_make_subject.py C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\ct.nii.gz C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\seg_ml.nii.gz C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\rig_subject
+CT grid (307, 307, 195) at 1.5 mm; structures written: 80
+  landmark structure femur_left     ABSENT
+  landmark structure femur_right    ABSENT
+  landmark structure humerus_left   present
+  landmark structure humerus_right  present
+  landmark structure vertebrae_C7   present
+  vertebrae: ['C6', 'C7', 'L1', 'T1', 'T10', 'T11', 'T12', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9']
+  ribs: 24 sternum: True
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/rig_chest.py C:\Users\DT\Documents\Thomas-lab\web-demo-skel\3d-mesh-demo-webcam C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\rig_subject C:\Users\DT\Documents\Thomas-lab\web-demo-skel\Fast-SAM-3D-Body\mhr_rest_kp.npz C:\Users\DT\Documents\Thomas-lab\web-demo-skel\3d-mesh-demo-webcam\atlas\subjects\s1159\atlas C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\rig_chest
+80 non-empty structures; CT (307, 307, 195) @ (np.float32(1.5), np.float32(1.5), np.float32(1.5)) mm
+chest registration: 37 bone centroids, scale 0.975, bone residual mean 15.5 max 26.9 mm; torso skin to body model mean 25.5 mm before and 13.2 mm after the skin rounds (p95 54.1)
+  containment round 0: 17.7% of vertices shallower than their margin, 3.2% outside the skin
+  containment round 1: 9.4% of vertices shallower than their margin, 1.0% outside the skin
+  containment round 2: 4.0% of vertices shallower than their margin, 0.9% outside the skin
+  containment round 3: 2.5% of vertices shallower than their margin, 0.8% outside the skin
+    seat_bone: scale 0.997, shift [0.1 4.5 8.3] mm, rot [ 0.1 -0.   0. ] deg, E=6.10
+  after bone fits: 0.3% of vertices outside the skin
+joints: gh_l, sc_l, ac_l, gh_r, sc_r, ac_r + 24 costovertebral
+segment skin support: {'head': 5489, 'pelvis': 467, 'lumbar': 226, 'thorax_low': 169, 'thorax_up': 189, 'shoulder_l': 108, 'uparm_l': 213, 'thigh_l': 231, 'shoulder_r': 108, 'uparm_r': 212, 'thigh_r': 231}  spine levels {'pelvis': np.float64(-0.956), 'lumbar': np.float64(-1.096), 'thorax_low': -1.234, 'thorax_up': -1.363, 'C7': -1.4, 'C2': np.float64(-1.586), 'hip_y': -0.906}
+wrote C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\rig_chest\atlas.json/.bin: 80 structures (48 rigid bones), 139890 tris, 2.52 MB
+atlas build: 149 s
+structures matched: 80  mismatches: 0
+  skull          similarity-fit residual mean/max (mm): 0.00 / 0.00
+  rib_left_5     similarity-fit residual mean/max (mm): 0.00 / 0.00
+  sternum        similarity-fit residual mean/max (mm): 0.00 / 0.00
+  scapula_left   similarity-fit residual mean/max (mm): 0.00 / 0.00
+  humerus_left   similarity-fit residual mean/max (mm): 0.00 / 0.00
+  liver          similarity-fit residual mean/max (mm): 34.26 / 65.22
+CT skin vertices: 81670  median distance to the MHR skin after registration (mm): 9.2
+global CT->rest similarity: scale 0.9748 (mm->m x1000) saved to C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\rig_chest\corr.npz
+correspondence: 31 s
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/rig_film_fit_fast.py C:\Users\DT\Documents\Thomas-lab\web-demo-skel\3d-mesh-demo-webcam C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\rig_subject C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\rig_chest C:\Users\DT\Documents\Thomas-lab\web-demo-skel\Fast-SAM-3D-Body\mhr_rest_kp.npz C:\Users\DT\Documents\Thomas-lab\web-demo-skel\Fast-SAM-3D-Body\checkpoints\sam-3d-body-dinov3\assets\mhr_model.pt C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0289\pp results\rig_batch_fast\LIDC-IDRI-0289\poses.pt results\rig_batch_fast\LIDC-IDRI-0289 --mode real
+C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Lib\site-packages\torch\jit\_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+set-up 27 s; one GPU pose 0.166 s; rigid bones 46
+real round 1: 150 evaluations, 24 s, similarity (GPU blend) 0.2656, pose [ 0.026  0.    -0.033 -0.009 -0.003 -0.034]
+real round 2: 261 evaluations, 43 s, similarity (GPU blend) 0.2660, pose [ 0.034  0.    -0.034 -0.008 -0.004 -0.031]
+real: similarity rest 0.2162 / 0.2969, CTWarper at the found pose 0.2228 / 0.3014, GPU blend 0.2222 / 0.3098; search 43 s, final CTWarper warp 1.9 s
+{"evals": 261, "seconds": 45.07664489746094, "pose_found": [0.03418995417111691, 0.00022642432435002337, -0.03405086150419175, -0.008108556608843354, -0.003606538518368787, -0.030775488544159277], "similarity_rest": [0.2161831259727478, 0.29692450165748596], "similarity_fit": [0.22284932434558868, 0.30136823654174805], "similarity_fit_gpu_blend": [0.22217018902301788, 0.30975574254989624], "kyphosis_deg": {"rest": 28.080201507752886, "fit": 26.15267133977199}, "T1_vs_T12_rotation_deg": 4.438665249984}
+finished

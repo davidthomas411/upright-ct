@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supine to Upright: the rig against real films</title>
+<style>
+:root { --bg: #f3f5f7; --surface: #ffffff; --ink: #14202b; --muted: #55646f; --line: #d5dce2; --accent: #b45309;
+  --screen: #0b1118; --screen-ink: #dfe7ee; --chip: #e7ecf0;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif; --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0c1218; --surface: #131b23; --ink: #e5ecf2; --muted: #93a3b0;
+  --line: #24313d; --accent: #f0a53d; --screen: #05090d; --chip: #1b2631; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.55; padding: 28px 16px 56px; margin: 0; }
+.wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.05; } h2 { font-size: 20px; }
+.lede { max-width: 72ch; color: var(--muted); margin: 10px 0 0; font-size: 16px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.legend3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.legend3 div { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; color: var(--muted); font-size: 14px; min-width: 0; }
+.legend3 b { display: block; color: var(--ink); font-family: var(--display); margin-bottom: 2px; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 18px; }
+.clip { background: var(--screen); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; min-width: 0; color: var(--screen-ink); }
+.clip img { display: block; width: 100%; height: auto; background: var(--screen); }
+.clip .bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; padding: 10px 12px 12px; }
+.clip h3 { font-size: 16px; } .clip p { margin: 2px 0 0; color: #9fb0bd; font-size: 13px; flex-basis: 100%; }
+.clip .meta { font-size: 11px; font-family: var(--mono); }
+.wide { background: var(--screen); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.wide img { display: block; width: 100%; height: auto; }
+.limits { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; }
+.limits ul { margin: 10px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; max-width: 90ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.chip { background: var(--chip); border-radius: 3px; padding: 2px 8px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+footer { color: var(--muted); font-size: 13px; max-width: 90ch; }
+</style></head><body><div class="wrap">
+<header><div class="eyebrow">Rig, supine CT and real chest films</div>
+<h1>Supine to Upright</h1>
+<p class="lede">A patient's diagnostic CT is taken lying down. Their chest films are not. Here the lab's skeleton rig
+moves each supine CT toward the posture on the same patient's films, and the films tell us how well it did.</p></header>
+
+<section class="legend3" aria-label="The steps">
+<div><b>1. Supine CT</b>A chest CT from LIDC-IDRI. TotalSegmentator finds each bone; every bone becomes a rigid body.</div>
+<div><b>2. The rig</b>The lab rig links the bones: vertebrae in a chain, ribs on their vertebrae. Six body-model numbers bend and twist the spine.</div>
+<div><b>3. The films</b>The same patient's frontal and side chest film. The posture is whatever the patient was in; it is not supine.</div>
+<div><b>4. The fit</b>300 poses are tried. For each, films are simulated from the posed CT and compared with the real ones. The best pose is kept.</div>
+<div><b>5. The warp</b>The lab's CTWarper moves the CT to that pose. Bones stay rigid. Soft tissue is interpolated, not simulated.</div>
+</section>
+
+<h2>The steps on one patient</h2>
+<div class="wide"><img src="media/method_steps.png" alt="Five steps from supine CT to posed CT on patient LIDC-IDRI-0166"></div>
+
+<h2>The rig moving a CT: a pose we chose</h2>
+<p class="lede">A test of the search, not a patient result. The CT was posed by the rig with numbers we set (curvature
+proxy 25.6 to 29.9 degrees), films were simulated from it, and the search was started from the scanned pose. It recovered
+the vertebra positions to 0.28 mm median (17 vertebrae, one CT). Blue outlines: each vertebra as scanned. Orange outlines: each vertebra posed.</p>
+<div class="wide"><img src="media/known_pose_org.gif" alt="The rig bending the CT to the known test pose"></div>
+
+<h2>Patients: the pose found from each patient's real films</h2>
+<p class="lede">8 patients so far. Change in the thoracic curvature proxy from the scanned CT to the fitted pose: median -1.2 degrees (range -3.2 to +1.7). Change in film similarity: median +0.009. Each card: the real side film, then the CT as scanned on the couch, turned upright with its shape unchanged, then moved by the rig to the fitted pose.
+Outlines are segmentations, not drawings: on the CT, each vertebra (blue as scanned, orange at the fitted pose), lungs, heart, liver and sternum from TotalSegmentator, moved by the same warp as the CT; on the film, the same structures found by FleXray.</p>
+<section class="vgrid" aria-label="Patients">
+<article class="clip"><img loading="lazy" src="media/LIDC-IDRI-0279_org.gif" alt="LIDC-IDRI-0279: real side film beside the CT moved by the rig"><div class="bar"><h3>LIDC-IDRI-0279</h3><div class="meta">curvature proxy 20.1 to 18.5 deg, T1 against T12 4.0 deg</div><p>Film similarity, frontal / side: 0.289 / 0.354 as scanned, 0.289 / 0.360 after the fit. 300 poses tried in 45 s.</p></div></article>
+<article class="clip"><img loading="lazy" src="media/LIDC-IDRI-0261_org.gif" alt="LIDC-IDRI-0261: real side film beside the CT moved by the rig"><div class="bar"><h3>LIDC-IDRI-0261</h3><div class="meta">curvature proxy 24.6 to 24.3 deg, T1 against T12 3.3 deg</div><p>Film similarity, frontal / side: 0.409 / 0.384 as scanned, 0.410 / 0.384 after the fit. 300 poses tried in 49 s.</p></div></article>
+<article class="clip"><img loading="lazy" src="media/LIDC-IDRI-0166_org.gif" alt="LIDC-IDRI-0166: real side film beside the CT moved by the rig"><div class="bar"><h3>LIDC-IDRI-0166</h3><div class="meta">curvature proxy 25.6 to 22.4 deg, T1 against T12 3.9 deg</div><p>Film similarity, frontal / side: 0.422 / 0.367 as scanned, 0.422 / 0.395 after the fit. 300 poses tried in 45 s.</p></div></article>
+<article class="clip"><img loading="lazy" src="media/LIDC-IDRI-0289_org.gif" alt="LIDC-IDRI-0289: real side film beside the CT moved by the rig"><div class="bar"><h3>LIDC-IDRI-0289</h3><div class="meta">curvature proxy 28.1 to 26.2 deg, T1 against T12 4.4 deg</div><p>Film similarity, frontal / side: 0.216 / 0.297 as scanned, 0.223 / 0.301 after the fit. 300 poses tried in 45 s.</p></div></article>
+<article class="clip"><img loading="lazy" src="media/LIDC-IDRI-0243_org.gif" alt="LIDC-IDRI-0243: real side film beside the CT moved by the rig"><div class="bar"><h3>LIDC-IDRI-0243</h3><div class="meta">curvature proxy 23.1 to 23.4 deg, T1 against T12 2.7 deg</div><p>Film similarity, frontal / side: 0.447 / 0.431 as scanned, 0.465 / 0.443 after the fit. 300 poses tried in 39 s.</p></div></article>
+<article class="clip"><img loading="lazy" src="media/LIDC-IDRI-0286_org.gif" alt="LIDC-IDRI-0286: real side film beside the CT moved by the rig"><div class="bar"><h3>LIDC-IDRI-0286</h3><div class="meta">curvature proxy 20.7 to 19.3 deg, T1 against T12 3.0 deg</div><p>Film similarity, frontal / side: 0.362 / 0.393 as scanned, 0.375 / 0.405 after the fit. 300 poses tried in 59 s.</p></div></article>
+<article class="clip"><img loading="lazy" src="media/LIDC-IDRI-0232_org.gif" alt="LIDC-IDRI-0232: real side film beside the CT moved by the rig"><div class="bar"><h3>LIDC-IDRI-0232</h3><div class="meta">curvature proxy 38.2 to 39.9 deg, T1 against T12 4.4 deg</div><p>Film similarity, frontal / side: 0.406 / 0.324 as scanned, 0.402 / 0.330 after the fit. 300 poses tried in 46 s.</p></div></article>
+<article class="clip"><img loading="lazy" src="media/LIDC-IDRI-0168_org.gif" alt="LIDC-IDRI-0168: real side film beside the CT moved by the rig"><div class="bar"><h3>LIDC-IDRI-0168</h3><div class="meta">curvature proxy 40.7 to 39.7 deg, T1 against T12 1.9 deg</div><p>Film similarity, frontal / side: 0.319 / 0.380 as scanned, 0.327 / 0.395 after the fit. 300 poses tried in 50 s.</p></div></article>
+</section>
+
+<section class="limits"><h2>What this does and does not show</h2><ul>
+<li>The patients are a random draw from 63 LIDC-IDRI patients whose two films have a recorded pixel size and equal image size, out of 193 with a frontal and side film.</li>
+<li>The posture on the films is not recorded in the headers. A 1.8 m source distance and a frontal plus side pair fit a chest stand, standing or seated; that is an inference.</li>
+<li>The reference on the real films is a segmentation of each film by FleXray (60 structures). It is a model output with its own error, not a measurement; it has not been evaluated on side chest films by its authors.</li><li>Only spinal curvature is fitted so far. Arm position, breathing and breast position differ between CT and films and are not yet modelled.</li>
+<li>The rig does not model breathing, the diaphragm or gravity on organs. The films are at deep inspiration and the CT often is not, which is a large part of the mismatch.</li>
+<li>The spine has three shape numbers in the rig, shared along the vertebrae by fixed fractions. A change concentrated in the thoracic spine may not be reachable.</li>
+<li>The search runs on a simplified GPU blend of the bone motions; the final warp is the lab's CTWarper. On one patient the GPU search and the slower CPU search found different small poses.</li>
+<li>The curvature proxy is the side-view angle between lines through T4 to T6 and T10 to T12 centroids. It is not a Cobb angle.</li>
+<li>Turning the CT upright in the animation is an image rotation. It shows the change of posture the method has to account for; it is not part of the fit.</li>
+<li>Research output. Not for clinical use.</li></ul>
+<div class="chips"><span class="chip">CT and films: LIDC-IDRI (TCIA), CC BY 3.0</span><span class="chip">CT structures: TotalSegmentator</span><span class="chip">film structures: FleXray (CC BY-NC 4.0)</span><span class="chip">body model: MHR</span><span class="chip">film simulation: DiffDRR</span><span class="chip">rig and warp: 3d-mesh-demo-webcam</span></div>
+</section>
+<footer>Each animation: the CT as scanned (supine), the same CT turned upright, then five steps from the scanned shape to the fitted pose and back. Display grid 1.5 mm in the plane shown; the fit itself runs at 3 mm. Built on 2026-12-07 from the study's own outputs.</footer>
+</div></body></html>

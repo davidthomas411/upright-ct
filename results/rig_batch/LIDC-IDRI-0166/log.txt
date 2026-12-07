@@ -1,0 +1,2 @@
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/polypose_trial.py C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0166\pp results\rig_batch\LIDC-IDRI-0166 rigid --orientation PA --source-to-centre -1650 --z-starts -40 0 40 --rigid-iters 200

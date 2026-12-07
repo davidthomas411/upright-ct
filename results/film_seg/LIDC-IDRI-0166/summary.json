@@ -1,0 +1,181 @@
+{
+ "pose_found": [
+  0.032531470333248616,
+  -0.0018511538500537417,
+  -0.017586336281757237,
+  -0.004596535950027905,
+  -0.010979407870089736,
+  -0.07547179511347119
+ ],
+ "min_path_mm": 3.0,
+ "families": {
+  "clavicles / frontal": {
+   "n_structures": 1,
+   "dice_rest": 0.5102831594634873,
+   "dice_fit": 0.5140758873929009,
+   "centroid_mm_rest": 5.877375843196063,
+   "centroid_mm_fit": 6.274729147522479
+  },
+  "clavicles / lateral": {
+   "n_structures": 1,
+   "dice_rest": 0.42850658193372676,
+   "dice_fit": 0.45141065830721006,
+   "centroid_mm_rest": 15.872045416099684,
+   "centroid_mm_fit": 18.571858089470783
+  },
+  "heart / frontal": {
+   "n_structures": 1,
+   "dice_rest": 0.7853219072731268,
+   "dice_fit": 0.7583820030283366,
+   "centroid_mm_rest": 19.44768005606818,
+   "centroid_mm_fit": 24.56554576280218
+  },
+  "heart / lateral": {
+   "n_structures": 1,
+   "dice_rest": 0.7706749049429658,
+   "dice_fit": 0.7382581468166531,
+   "centroid_mm_rest": 20.436633888305405,
+   "centroid_mm_fit": 25.316932351400588
+  },
+  "humeri / frontal": {
+   "n_structures": 1,
+   "dice_rest": 0.5542935029532031,
+   "dice_fit": 0.5507246376811594,
+   "centroid_mm_rest": 15.532112393948667,
+   "centroid_mm_fit": 18.81544715628532
+  },
+  "humeri / lateral": {
+   "n_structures": 1,
+   "dice_rest": 0.5279615153337343,
+   "dice_fit": 0.4557260920897285,
+   "centroid_mm_rest": 17.279884280271023,
+   "centroid_mm_fit": 20.79501477305976
+  },
+  "kidneys / frontal": {
+   "n_structures": 1,
+   "dice_rest": 0.7099370188943317,
+   "dice_fit": 0.7364999096983926,
+   "centroid_mm_rest": 12.174868993027477,
+   "centroid_mm_fit": 10.423588973225462
+  },
+  "kidneys / lateral": {
+   "n_structures": 1,
+   "dice_rest": 0.8074730842305257,
+   "dice_fit": 0.7670182166826462,
+   "centroid_mm_rest": 9.734688925531557,
+   "centroid_mm_fit": 11.782408875249443
+  },
+  "liver / frontal": {
+   "n_structures": 1,
+   "dice_rest": 0.8129174413000069,
+   "dice_fit": 0.8074938908498507,
+   "centroid_mm_rest": 8.871819358664533,
+   "centroid_mm_fit": 9.357671034118429
+  },
+  "liver / lateral": {
+   "n_structures": 1,
+   "dice_rest": 0.8423689100751394,
+   "dice_fit": 0.8703791845153102,
+   "centroid_mm_rest": 13.693047381099872,
+   "centroid_mm_fit": 8.452396415227776
+  },
+  "lungs / frontal": {
+   "n_structures": 1,
+   "dice_rest": 0.9236933721617657,
+   "dice_fit": 0.9238909416883486,
+   "centroid_mm_rest": 2.6454258925673795,
+   "centroid_mm_fit": 3.176319754932863
+  },
+  "lungs / lateral": {
+   "n_structures": 1,
+   "dice_rest": 0.9287832167832167,
+   "dice_fit": 0.9280174097427599,
+   "centroid_mm_rest": 8.03613243727431,
+   "centroid_mm_fit": 6.928299646731082
+  },
+  "other vertebrae / frontal": {
+   "n_structures": 4,
+   "dice_rest": 0.7690944121022555,
+   "dice_fit": 0.7512302554195291,
+   "centroid_mm_rest": 5.703229836240146,
+   "centroid_mm_fit": 3.703677500664937
+  },
+  "other vertebrae / lateral": {
+   "n_structures": 4,
+   "dice_rest": 0.6097321088952887,
+   "dice_fit": 0.6802123420383442,
+   "centroid_mm_rest": 13.027569654020333,
+   "centroid_mm_fit": 7.634986114346193
+  },
+  "ribs / frontal": {
+   "n_structures": 12,
+   "dice_rest": 0.6889582262105087,
+   "dice_fit": 0.688154510957035,
+   "centroid_mm_rest": 10.097508611668875,
+   "centroid_mm_fit": 9.145708647150297
+  },
+  "ribs / lateral": {
+   "n_structures": 12,
+   "dice_rest": 0.6059638786341996,
+   "dice_fit": 0.639340007415647,
+   "centroid_mm_rest": 13.043578055074136,
+   "centroid_mm_fit": 9.764036264314507
+  },
+  "scapulae / frontal": {
+   "n_structures": 1,
+   "dice_rest": 0.747533670755769,
+   "dice_fit": 0.7458592132505176,
+   "centroid_mm_rest": 17.868716756458447,
+   "centroid_mm_fit": 20.04098013179506
+  },
+  "scapulae / lateral": {
+   "n_structures": 1,
+   "dice_rest": 0.752896122546673,
+   "dice_fit": 0.7384346814082048,
+   "centroid_mm_rest": 14.404454277154018,
+   "centroid_mm_fit": 15.545670510599368
+  },
+  "spleen / frontal": {
+   "n_structures": 1,
+   "dice_rest": 0.5276668568168853,
+   "dice_fit": 0.620375640295959,
+   "centroid_mm_rest": 25.623881241661316,
+   "centroid_mm_fit": 21.851972330405758
+  },
+  "spleen / lateral": {
+   "n_structures": 1,
+   "dice_rest": 0.45879518072289155,
+   "dice_fit": 0.4518500367556971,
+   "centroid_mm_rest": 30.707758181109245,
+   "centroid_mm_fit": 29.956067027222208
+  },
+  "sternum / frontal": {
+   "n_structures": 1,
+   "dice_rest": 0.8388914983560357,
+   "dice_fit": 0.8357294367193023,
+   "centroid_mm_rest": 1.6551315352347438,
+   "centroid_mm_fit": 1.9047894836284294
+  },
+  "sternum / lateral": {
+   "n_structures": 1,
+   "dice_rest": 0.7004608294930875,
+   "dice_fit": 0.7226580526072912,
+   "centroid_mm_rest": 9.625268958930311,
+   "centroid_mm_fit": 8.100089819748636
+  },
+  "thoracic vertebrae / frontal": {
+   "n_structures": 12,
+   "dice_rest": 0.8243007545405139,
+   "dice_fit": 0.8274143547709121,
+   "centroid_mm_rest": 2.7210948554854393,
+   "centroid_mm_fit": 3.4722587901050974
+  },
+  "thoracic vertebrae / lateral": {
+   "n_structures": 12,
+   "dice_rest": 0.7434401313200958,
+   "dice_fit": 0.7423042613829651,
+   "centroid_mm_rest": 8.437815300179386,
+   "centroid_mm_fit": 8.716556728934094
+  }
+ }
+}

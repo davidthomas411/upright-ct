@@ -1,0 +1,64 @@
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/tcia_get_series.py 1.3.6.1.4.1.14519.5.2.1.6279.6001.948414623428298219623354433437 C:\Users\david\Documents\Thomas-lab\reposing-study\data\lidc\LIDC-IDRI-0170_ct
+downloaded 56.5 MB in 17.0 s
+files: 207
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/dicom_to_nifti.py C:\Users\david\Documents\Thomas-lab\reposing-study\data\lidc\LIDC-IDRI-0170_ct C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0170\ct.nii.gz
+series in folder: 1 slices used: 206
+PatientPosition: FFS
+ImageOrientationPatient: [1.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+size: (512, 512, 206) spacing mm: (0.898, 0.898, 1.25)
+HU min -2048 max 3071
+wrote C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0170\ct.nii.gz
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\TotalSegmentator.exe -i C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0170\ct.nii.gz -o C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0170\seg_ml.nii.gz --ml
+C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Lib\site-packages\torch\jit\_script.py:1643: FutureWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+  warnings.warn(
+  0%|          | 0/18 [00:00<?, ?it/s]  6%|▌         | 1/18 [00:01<00:25,  1.49s/it] 33%|███▎      | 6/18 [00:01<00:02,  4.89it/s] 50%|█████     | 9/18 [00:01<00:01,  6.65it/s] 61%|██████    | 11/18 [00:02<00:00,  7.71it/s] 72%|███████▏  | 13/18 [00:02<00:00,  8.82it/s] 83%|████████▎ | 15/18 [00:02<00:00,  9.55it/s] 94%|█████████▍| 17/18 [00:02<00:00, 10.32it/s]100%|██████████| 18/18 [00:02<00:00,  7.03it/s]
+  0%|          | 0/18 [00:00<?, ?it/s]  6%|▌         | 1/18 [00:00<00:02,  7.23it/s] 33%|███▎      | 6/18 [00:00<00:00, 25.75it/s] 50%|█████     | 9/18 [00:00<00:00, 17.70it/s] 67%|██████▋   | 12/18 [00:00<00:00, 15.48it/s] 78%|███████▊  | 14/18 [00:00<00:00, 14.60it/s] 89%|████████▉ | 16/18 [00:01<00:00, 13.98it/s]100%|██████████| 18/18 [00:01<00:00, 13.56it/s]100%|██████████| 18/18 [00:01<00:00, 14.85it/s]
+  0%|          | 0/18 [00:00<?, ?it/s]  6%|▌         | 1/18 [00:00<00:02,  7.35it/s] 33%|███▎      | 6/18 [00:00<00:00, 26.30it/s] 50%|█████     | 9/18 [00:00<00:00, 18.09it/s] 67%|██████▋   | 12/18 [00:00<00:00, 15.61it/s] 78%|███████▊  | 14/18 [00:00<00:00, 14.98it/s] 89%|████████▉ | 16/18 [00:01<00:00, 14.31it/s]100%|██████████| 18/18 [00:01<00:00, 13.80it/s]100%|██████████| 18/18 [00:01<00:00, 15.12it/s]
+  0%|          | 0/18 [00:00<?, ?it/s]  6%|▌         | 1/18 [00:00<00:02,  6.99it/s] 33%|███▎      | 6/18 [00:00<00:00, 26.32it/s] 50%|█████     | 9/18 [00:00<00:00, 18.10it/s] 67%|██████▋   | 12/18 [00:00<00:00, 15.53it/s] 78%|███████▊  | 14/18 [00:00<00:00, 14.65it/s] 89%|████████▉ | 16/18 [00:01<00:00, 14.04it/s]100%|██████████| 18/18 [00:01<00:00, 13.61it/s]100%|██████████| 18/18 [00:01<00:00, 14.91it/s]
+  0%|          | 0/18 [00:00<?, ?it/s] 28%|██▊       | 5/18 [00:00<00:00, 39.72it/s] 50%|█████     | 9/18 [00:00<00:00, 17.90it/s] 67%|██████▋   | 12/18 [00:00<00:00, 15.55it/s] 78%|███████▊  | 14/18 [00:00<00:00, 14.77it/s] 89%|████████▉ | 16/18 [00:01<00:00, 14.13it/s]100%|██████████| 18/18 [00:01<00:00, 13.83it/s]100%|██████████| 18/18 [00:01<00:00, 15.50it/s]
+
+If you use this tool please cite: https://pubs.rsna.org/doi/10.1148/ryai.230024
+
+Resampling...
+  Resampled in 2.87s
+Predicting part 1 of 5 ...
+Predicting part 2 of 5 ...
+Predicting part 3 of 5 ...
+Predicting part 4 of 5 ...
+Predicting part 5 of 5 ...
+  Predicted in 92.93s
+Resampling...
+  Resampled in 1.01s
+Saving segmentations...
+  Saved in 0.70s
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/polypose_prep.py C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0170\ct.nii.gz C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0170\seg_ml.nii.gz C:\Users\david\Documents\Thomas-lab\reposing-study\data\lidc_films\LIDC-IDRI-0170_film C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0170\pp
+CT (153, 153, 86) at 3.0 mm; rigid bodies: 42
+  vertebrae_T12, vertebrae_T11, vertebrae_T10, vertebrae_T9, vertebrae_T8, vertebrae_T7, vertebrae_T6, vertebrae_T5, vertebrae_T4, vertebrae_T3, vertebrae_T2, vertebrae_T1, vertebrae_C7, humerus_left, humerus_right, scapula_left, scapula_right, clavicula_left, clavicula_right, rib_left_1, rib_left_2, rib_left_3, rib_left_4, rib_left_5, rib_left_6, rib_left_7, rib_left_8, rib_left_9, rib_left_10, rib_left_11, rib_right_1, rib_right_2, rib_right_3, rib_right_4, rib_right_5, rib_right_6, rib_right_7, rib_right_8, rib_right_9, rib_right_10, rib_right_11, sternum
+orientation: LPS
+film lateral (252, 252) pixel 1.556 mm orientation ['P', 'F']
+film frontal (252, 252) pixel 1.556 mm orientation ['L', 'F']
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/polypose_trial.py C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0170\pp results\rig_batch_fast\LIDC-IDRI-0170 rigid --orientation PA --source-to-centre -1650 --z-starts -40 0 40 --rigid-iters 200
+frontal start dz -40: similarity -0.086 -> 0.264, rot deg [ 4.6 13.   2.9], xyz [   -3.7 -1476.3    27.9]
+frontal start dz +0: similarity 0.093 -> 0.249, rot deg [-0.8  9.5  0.6], xyz [   -1.8 -1537.1    44.5]
+frontal start dz +40: similarity 0.179 -> 0.249, rot deg [-0.9  9.4  0.5], xyz [   -1.9 -1537.1    44.4]
+lateral start dz -40: similarity 0.087 -> 0.117, rot deg [86.3  3.2 -0.5], xyz [    3.3 -1601.9   -32. ]
+lateral start dz +0: similarity 0.111 -> 0.151, rot deg [89.5  3.2 -6.8], xyz [   -9.9 -1617.7    12.7]
+lateral start dz +40: similarity 0.145 -> 0.168, rot deg [88.7  5.1 -1.1], xyz [    2.2 -1638.8    51.7]
+wrote results\rig_batch_fast\LIDC-IDRI-0170\rigid_fit.png
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/rig_make_subject.py C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0170\ct.nii.gz C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0170\seg_ml.nii.gz C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0170\rig_subject
+CT grid (307, 307, 172) at 1.5 mm; structures written: 77
+  landmark structure femur_left     ABSENT
+  landmark structure femur_right    ABSENT
+  landmark structure humerus_left   present
+  landmark structure humerus_right  present
+  landmark structure vertebrae_C7   present
+  vertebrae: ['C6', 'C7', 'L1', 'T1', 'T10', 'T11', 'T12', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9']
+  ribs: 24 sternum: True
+
+>>> C:\Users\david\Documents\Thomas-lab\reposing-study\.venv\Scripts\python.exe -I scripts/rig_chest.py C:\Users\DT\Documents\Thomas-lab\web-demo-skel\3d-mesh-demo-webcam C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0170\rig_subject C:\Users\DT\Documents\Thomas-lab\web-demo-skel\Fast-SAM-3D-Body\mhr_rest_kp.npz C:\Users\DT\Documents\Thomas-lab\web-demo-skel\3d-mesh-demo-webcam\atlas\subjects\s1159\atlas C:\Users\david\Documents\Thomas-lab\reposing-study\data\work\LIDC-IDRI-0170\rig_chest
