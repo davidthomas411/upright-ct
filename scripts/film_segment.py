@@ -39,6 +39,19 @@ def square(img):
     return out, top, left
 
 
+def segment_array(seg, img, png):
+    """One film (2D array, bone bright) -> FleXray probabilities on the film's own grid, uint8 0..255, C x H x W."""
+    img = np.asarray(img, np.float32)
+    sq, top, left = square(img)
+    lo, hi = np.percentile(sq, [0.5, 99.5])
+    Image.fromarray((np.clip((sq - lo) / max(hi - lo, 1e-6), 0, 1) * 65535).astype(np.uint16)).save(png)
+    p = torch.as_tensor(seg.predict(str(png), threshold=0.5).probabilities).detach().float().cpu()
+    p = p.reshape(-1, p.shape[-2], p.shape[-1])
+    s = sq.shape[0]
+    p = F.interpolate(p[None], size=(s, s), mode="bilinear", align_corners=False)[0]
+    return (p[:, top:top + img.shape[0], left:left + img.shape[1]].numpy() * 255).round().astype(np.uint8)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("prep")

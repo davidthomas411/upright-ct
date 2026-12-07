@@ -1,0 +1,98 @@
+{
+ "patient": "LIDC-IDRI-0289",
+ "deformation": "spine curvature only (6 numbers)",
+ "pose_found": [
+  0.03418995417111691,
+  0.00022642432435002337,
+  -0.03405086150419175,
+  -0.008108556608843354,
+  -0.003606538518368787,
+  -0.030775488544159277
+ ],
+ "families": {
+  "clavicles": {
+   "n_outlines": 2,
+   "distance_mm_before": 6.830308083126537,
+   "distance_mm_after": 7.070611062039227,
+   "dice_before": 0.5016777326438946,
+   "dice_after": 0.4909371099297005
+  },
+  "heart": {
+   "n_outlines": 2,
+   "distance_mm_before": 6.262833696041308,
+   "distance_mm_after": 6.184623912001877,
+   "dice_before": 0.8805123369479806,
+   "dice_after": 0.8825373257290009
+  },
+  "humeri": {
+   "n_outlines": 2,
+   "distance_mm_before": 24.665290660823857,
+   "distance_mm_after": 25.190082000722835,
+   "dice_before": 0.3854189088915777,
+   "dice_after": 0.3774961549484798
+  },
+  "kidneys": {
+   "n_outlines": 2,
+   "distance_mm_before": 34.87039376670136,
+   "distance_mm_after": 38.57191121206197,
+   "dice_before": 0.19698295987747838,
+   "dice_after": 0.18604134295033786
+  },
+  "liver": {
+   "n_outlines": 2,
+   "distance_mm_before": 26.251116052913723,
+   "distance_mm_after": 25.899336219194186,
+   "dice_before": 0.590714616784185,
+   "dice_after": 0.5955319008565224
+  },
+  "lungs": {
+   "n_outlines": 2,
+   "distance_mm_before": 6.175340943647519,
+   "distance_mm_after": 6.375677120997287,
+   "dice_before": 0.9383444569928923,
+   "dice_after": 0.9356615922887488
+  },
+  "other vertebrae": {
+   "n_outlines": 4,
+   "distance_mm_before": 6.221258432483685,
+   "distance_mm_after": 7.7150553344532975,
+   "dice_before": 0.6079541305573324,
+   "dice_after": 0.4987153588957713
+  },
+  "ribs": {
+   "n_outlines": 24,
+   "distance_mm_before": 9.036282811831633,
+   "distance_mm_after": 8.83705428043724,
+   "dice_before": 0.43073056323730174,
+   "dice_after": 0.4312015504852675
+  },
+  "scapulae": {
+   "n_outlines": 2,
+   "distance_mm_before": 7.7626096810289225,
+   "distance_mm_after": 8.907352163120667,
+   "dice_before": 0.8415540778688034,
+   "dice_after": 0.8189038284253187
+  },
+  "spleen": {
+   "n_outlines": 2,
+   "distance_mm_before": 15.115162066681453,
+   "distance_mm_after": 14.664517846673983,
+   "dice_before": 0.6126326755248054,
+   "dice_after": 0.6140410404768311
+  },
+  "sternum": {
+   "n_outlines": 2,
+   "distance_mm_before": 4.1662112495466275,
+   "distance_mm_after": 3.851301795755317,
+   "dice_before": 0.8413381509026533,
+   "dice_after": 0.8561362314161867
+  },
+  "thoracic vertebrae": {
+   "n_outlines": 24,
+   "distance_mm_before": 7.867653247287173,
+   "distance_mm_after": 7.905454822549885,
+   "dice_before": 0.5106815405245608,
+   "dice_after": 0.4938654271322014
+  }
+ }
+}
